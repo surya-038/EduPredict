@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}EduPredict — Student Performance Prediction{% endblock %}
+{% block content %}
+
+<!-- Hero -->
+<section style="background:var(--bg2);border-bottom:1px solid var(--border);padding:64px 0;">
+  <div class="container text-center">
+    <div class="pill-badge mb-3">ML-Powered Academic Intelligence</div>
+    <h1 style="font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:var(--text);line-height:1.2;margin-bottom:14px;">
+      Student Performance<br>
+      <span style="color:var(--primary);">Prediction System</span>
+    </h1>
+    <p style="font-size:0.95rem;color:var(--text2);margin-bottom:24px;max-width:480px;margin-left:auto;margin-right:auto;">
+      Harness machine learning to identify students at academic risk early.
+      Give teachers the tools to intervene and help every student succeed.
+    </p>
+    <div class="d-flex gap-3 flex-wrap justify-content-center mb-4">
+      <a href="/predictor" class="btn-blue"><i class="bi bi-cpu-fill me-2"></i>Run Prediction</a>
+      <a href="/about" class="btn-outline-dark"><i class="bi bi-info-circle me-2"></i>Learn More</a>
+    </div>
+    <div style="display:flex;gap:36px;justify-content:center;">
+      <div><div style="font-size:1.5rem;font-weight:700;color:var(--text);">95%</div><div style="font-size:0.74rem;color:var(--text3);">Model Accuracy</div></div>
+      <div><div style="font-size:1.5rem;font-weight:700;color:var(--text);">2</div><div style="font-size:0.74rem;color:var(--text3);">Key Indicators</div></div>
+      <div><div style="font-size:1.5rem;font-weight:700;color:var(--text);">Auto</div><div style="font-size:0.74rem;color:var(--text3);">Email Alerts</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- Features -->
+<section style="padding:60px 0;background:var(--bg);">
+  <div class="container">
+    <div class="text-center mb-4">
+      <div class="label-sm">What We Offer</div>
+      <div class="section-title">Key Features</div>
+      <div class="section-sub">Everything needed to monitor student performance and take timely action.</div>
+    </div>
+    <div class="row g-3">
+      <div class="col-md-6 col-lg-3">
+        <div class="card-dark h-100">
+          <div class="feat-icon fi-blue"><i class="bi bi-cpu-fill"></i></div>
+          <h5 style="font-size:0.9rem;font-weight:600;margin-bottom:5px;">ML Prediction</h5>
+          <p style="font-size:0.82rem;color:var(--text2);margin:0;">Logistic Regression trained on attendance and midterm data to predict Pass/Fail instantly.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card-dark h-100">
+          <div class="feat-icon fi-orange"><i class="bi bi-bell-fill"></i></div>
+          <h5 style="font-size:0.9rem;font-weight:600;margin-bottom:5px;">Early Warning</h5>
+          <p style="font-size:0.82rem;color:var(--text2);margin:0;">Automatically flags at-risk students before final exams so teachers can act early.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card-dark h-100">
+          <div class="feat-icon fi-teal"><i class="bi bi-calendar-check-fill"></i></div>
+          <h5 style="font-size:0.9rem;font-weight:600;margin-bottom:5px;">Attendance Analysis</h5>
+          <p style="font-size:0.82rem;color:var(--text2);margin:0;">Attendance % is one of the strongest academic success predictors tracked by the model.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="card-dark h-100">
+          <div class="feat-icon fi-green"><i class="bi bi-envelope-check-fill"></i></div>
+          <h5 style="font-size:0.9rem;font-weight:600;margin-bottom:5px;">Email Alerts</h5>
+          <p style="font-size:0.82rem;color:var(--text2);margin:0;">Automated HTML alert email sent to faculty whenever a student is predicted to fail.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section style="padding:60px 0;background:var(--bg2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="container">
+    <div class="row g-5 align-items-start">
+      <div class="col-lg-6">
+        <div class="label-sm">How It Works</div>
+        <div class="section-title mb-3">Simple 4-Step Process</div>
+        <div class="step-row"><div class="step-num">1</div><div><div class="step-title">Enter Student Data</div><div class="step-desc">Input name, ID, attendance %, and midterm score in the predictor form.</div></div></div>
+        <div class="step-row"><div class="step-num">2</div><div><div class="step-title">ML Model Processes</div><div class="step-desc">Flask backend scales the input and runs it through the Logistic Regression model.</div></div></div>
+        <div class="step-row"><div class="step-num">3</div><div><div class="step-title">Get Instant Prediction</div><div class="step-desc">Results display immediately with pass/fail probability percentages.</div></div></div>
+        <div class="step-row"><div class="step-num">4</div><div><div class="step-title">Automated Email Alert</div><div class="step-desc">If Fail is predicted, an HTML email is sent instantly to the provided address.</div></div></div>
+        <a href="/predictor" class="btn-blue mt-2"><i class="bi bi-play-fill me-2"></i>Try It Now</a>
+      </div>
+      <div class="col-lg-6">
+        <div class="card-dark">
+          <div style="font-size:0.7rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--text3);margin-bottom:12px;">Technologies Used</div>
+          <div class="mb-3">
+            <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;">Frontend</div>
+            <span class="tech-pill">HTML5</span><span class="tech-pill">Bootstrap 5</span><span class="tech-pill">JavaScript</span>
+          </div>
+          <div class="mb-3">
+            <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px;">Backend & ML</div>
+            <span class="tech-pill">Python Flask</span><span class="tech-pill">Scikit-learn</span><span class="tech-pill">SMTP Email</span>
+          </div>
+          <div style="padding-top:12px;border-top:1px solid var(--border);">
+            <div style="font-size:0.7rem;color:var(--text3);text-transform:uppercase;letter-spacing:.7px;margin-bottom:8px;">ML Model Summary</div>
+            <div class="row g-2 text-center">
+              <div class="col-4"><div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:10px;"><div style="font-size:1rem;font-weight:700;color:var(--text);">LR</div><div style="font-size:0.68rem;color:var(--text3);">Algorithm</div></div></div>
+              <div class="col-4"><div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:10px;"><div style="font-size:1rem;font-weight:700;color:var(--text);">2</div><div style="font-size:0.68rem;color:var(--text3);">Features</div></div></div>
+              <div class="col-4"><div style="background:rgba(255,255,255,0.04);border:1px solid var(--border);border-radius:6px;padding:10px;"><div style="font-size:0.82rem;font-weight:700;color:var(--text);">Pass/Fail</div><div style="font-size:0.68rem;color:var(--text3);">Output</div></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <h2 style="font-size:1.6rem;font-weight:600;color:white;margin-bottom:8px;">Ready to Predict Student Performance?</h2>
+    <p style="color:rgba(255,255,255,0.75);margin-bottom:20px;font-size:0.9rem;">Enter attendance and midterm score for an instant ML-powered prediction.</p>
+    <a href="/predictor" class="btn-blue" style="background:white;color:#1a4aaa;"><i class="bi bi-cpu-fill me-2"></i>Open Predictor Tool</a>
+  </div>
+</section>
+
+{% endblock %}

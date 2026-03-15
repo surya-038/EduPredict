@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Predictor — EduPredict{% endblock %}
+{% block content %}
+
+<div class="page-banner">
+  <div class="container">
+    <div class="pill-badge">Logistic Regression Model</div>
+    <h1>Performance Predictor</h1>
+    <p>Enter a student's attendance and midterm score to predict Pass or Fail instantly.</p>
+  </div>
+</div>
+
+<section style="padding:40px 0;background:var(--bg);">
+  <div class="container">
+    <div class="row g-4 justify-content-center">
+
+      <div class="col-lg-7">
+        <div class="card-dark" style="padding:0;overflow:hidden;">
+          <div class="pred-header">
+            <div class="pred-icon"><i class="bi bi-mortarboard-fill" style="color:var(--primary);"></i></div>
+            <div>
+              <div style="font-size:0.9rem;font-weight:600;color:var(--text);">Student Prediction Form</div>
+              <div style="font-size:0.74rem;color:var(--text3);">Fields marked * are required</div>
+            </div>
+          </div>
+          <div class="pred-body">
+            <form id="predictForm" novalidate>
+              <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                  <label class="form-label">Student Name *</label>
+                  <input type="text" class="form-control" id="student_name" placeholder="e.g. Priya Sharma" required />
+                </div>
+                <div class="col-md-6">
+                  <label class="form-label">Student ID *</label>
+                  <input type="text" class="form-control" id="student_id" placeholder="e.g. CSE2024001" required />
+                </div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label">Alert Email <span style="font-weight:400;color:var(--text3);">(for fail alerts)</span></label>
+                <input type="email" class="form-control" id="alert_email" placeholder="faculty@college.edu" />
+                <div class="form-hint">An alert email is sent here if the student is predicted to fail.</div>
+              </div>
+              <div class="mb-3">
+                <label class="form-label d-flex justify-content-between">
+                  Attendance (%) <span id="attendanceVal" style="color:var(--primary);font-weight:600;">75%</span>
+                </label>
+                <input type="range" id="attendance" min="0" max="100" value="75"
+                  oninput="document.getElementById('attendanceVal').textContent=this.value+'%'" />
+                <div class="d-flex justify-content-between form-hint mt-1">
+                  <span>0%</span><span style="color:var(--warning);">Danger &lt;65%</span><span>100%</span>
+                </div>
+              </div>
+              <div class="mb-4">
+                <label class="form-label d-flex justify-content-between">
+                  Midterm Score <span id="midtermVal" style="color:var(--primary);font-weight:600;">50/100</span>
+                </label>
+                <input type="range" id="midterm_score" min="0" max="100" value="50"
+                  oninput="document.getElementById('midtermVal').textContent=this.value+'/100'" />
+                <div class="d-flex justify-content-between form-hint mt-1">
+                  <span>0</span><span style="color:var(--warning);">Danger &lt;50</span><span>100</span>
+                </div>
+              </div>
+              <button type="submit" class="btn-submit" id="submitBtn">
+                <i class="bi bi-cpu me-2"></i>Predict Performance
+              </button>
+            </form>
+            <div id="resultBox" class="mt-4"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-4 col-xl-3 d-flex flex-column gap-3">
+        <div class="info-panel">
+          <div class="info-panel-title">Prediction Criteria</div>
+          <div class="crit-row"><i class="bi bi-check-circle-fill" style="color:var(--success);margin-top:2px;"></i><span><strong style="color:var(--text);">PASS</strong> — Attendance ≥ 65% AND Midterm ≥ 50</span></div>
+          <div class="crit-row"><i class="bi bi-exclamation-circle-fill" style="color:var(--danger);margin-top:2px;"></i><span><strong style="color:var(--text);">FAIL</strong> — Low attendance OR low midterm</span></div>
+          <div class="crit-row"><i class="bi bi-envelope-fill" style="color:var(--primary);margin-top:2px;"></i><span>Email alert sent automatically on Fail</span></div>
+        </div>
+        <div class="info-panel">
+          <div class="info-panel-title">Model Info</div>
+          <table class="w-100" style="font-size:0.82rem;">
+            <tr><td style="color:var(--text2);padding-bottom:6px;">Algorithm</td><td style="font-weight:500;text-align:right;">Logistic Regression</td></tr>
+            <tr><td style="color:var(--text2);padding-bottom:6px;">Library</td><td style="font-weight:500;text-align:right;">Scikit-learn</td></tr>
+            <tr><td style="color:var(--text2);padding-bottom:6px;">Features</td><td style="font-weight:500;text-align:right;">Attendance, Midterm</td></tr>
+            <tr><td style="color:var(--text2);">Output</td><td style="font-weight:500;text-align:right;">Pass / Fail + %</td></tr>
+          </table>
+        </div>
+        <div class="info-panel">
+          <div class="info-panel-title">Quick Tips</div>
+          <ul style="font-size:0.8rem;color:var(--text2);padding-left:16px;margin:0;">
+            <li class="mb-2">Attendance below 65% is a strong risk signal</li>
+            <li class="mb-2">Midterm below 50 suggests academic difficulty</li>
+            <li>Email alerts help faculty take early action</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}About — EduPredict{% endblock %}
+{% block content %}
+
+<div class="page-banner">
+  <div class="container">
+    <div class="pill-badge">Project Documentation</div>
+    <h1>About This Project</h1>
+    <p>Problem, solution approach, and how the machine learning model works.</p>
+  </div>
+</div>
+
+<section style="padding:48px 0;background:var(--bg);">
+  <div class="container">
+
+    <div class="row g-4 mb-5">
+      <div class="col-md-6">
+        <div class="card-dark h-100">
+          <div class="feat-icon fi-blue mb-2"><i class="bi bi-question-circle-fill"></i></div>
+          <h5 style="font-size:0.95rem;font-weight:600;margin-bottom:8px;">Problem Statement</h5>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:8px;">Student failure is often identified only after final exams — too late to intervene. Teachers have no easy way to spot struggling students during the semester.</p>
+          <p style="font-size:0.85rem;color:var(--text2);margin:0;">Poor attendance and low midterm performance are strong early risk indicators, but tracking every student manually is error-prone.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="card-dark h-100">
+          <div class="feat-icon fi-green mb-2"><i class="bi bi-lightbulb-fill"></i></div>
+          <h5 style="font-size:0.95rem;font-weight:600;margin-bottom:8px;">Solution Approach</h5>
+          <p style="font-size:0.85rem;color:var(--text2);margin-bottom:8px;">A <strong style="color:var(--text);">Logistic Regression</strong> ML model trained on attendance and midterm data automatically predicts Pass or Fail for any student.</p>
+          <p style="font-size:0.85rem;color:var(--text2);margin:0;">When flagged, an <strong style="color:var(--text);">automated HTML email alert</strong> is sent to faculty, enabling early intervention.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row mb-5">
+      <div class="col-lg-8">
+        <div class="label-sm">Machine Learning</div>
+        <div class="section-title mb-3">How the Model Works</div>
+        <div class="step-row"><div class="step-num">1</div><div><div class="step-title">Training Data</div><div class="step-desc">40 student samples with attendance (0–100%) and midterm scores (0–100), labelled Pass/Fail.</div></div></div>
+        <div class="step-row"><div class="step-num">2</div><div><div class="step-title">Feature Scaling</div><div class="step-desc">StandardScaler normalises both features to mean=0 and std=1 for equal treatment.</div></div></div>
+        <div class="step-row"><div class="step-num">3</div><div><div class="step-title">Model Training</div><div class="step-desc">Logistic Regression learns weights for each feature using maximum likelihood estimation.</div></div></div>
+        <div class="step-row"><div class="step-num">4</div><div><div class="step-title">Prediction</div><div class="step-desc">Outputs a Pass/Fail label and a probability score for both classes.</div></div></div>
+      </div>
+    </div>
+
+    <div class="label-sm">Tech Stack</div>
+    <div class="section-title mb-3">Technologies Used</div>
+    <div class="card-dark" style="padding:0;overflow:hidden;">
+      <div class="trow"><div style="width:100px;"><span class="badge-tag bt-fe">Frontend</span></div><div style="flex:1;font-weight:500;">HTML5 + CSS3</div><div style="color:var(--text2);">Structure and styling of all pages</div></div>
+      <div class="trow"><div style="width:100px;"><span class="badge-tag bt-fe">Frontend</span></div><div style="flex:1;font-weight:500;">Bootstrap 5</div><div style="color:var(--text2);">Responsive grid, components, utilities</div></div>
+      <div class="trow"><div style="width:100px;"><span class="badge-tag bt-fe">Frontend</span></div><div style="flex:1;font-weight:500;">JavaScript</div><div style="color:var(--text2);">Form handling, API calls, dynamic results</div></div>
+      <div class="trow"><div style="width:100px;"><span class="badge-tag bt-be">Backend</span></div><div style="flex:1;font-weight:500;">Python Flask</div><div style="color:var(--text2);">Web server, routing, REST API</div></div>
+      <div class="trow"><div style="width:100px;"><span class="badge-tag bt-ml">ML</span></div><div style="flex:1;font-weight:500;">Scikit-learn + NumPy</div><div style="color:var(--text2);">Logistic Regression + StandardScaler</div></div>
+      <div class="trow"><div style="width:100px;"><span class="badge-tag bt-em">Email</span></div><div style="flex:1;font-weight:500;">Python smtplib</div><div style="color:var(--text2);">Automated HTML email alerts via Gmail SMTP</div></div>
+    </div>
+
+  </div>
+</section>
+
+{% endblock %}
